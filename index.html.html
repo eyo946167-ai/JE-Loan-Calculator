@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e2030"><title>HEYO | Property Loan Calculator</title>
+<style>
+:root{color-scheme:light;--navy:#122a3b;--ink:#1b3140;--muted:#607281;--line:#dfe6ea;--bg:#f3f6f7;--accent:#b99459;--soft:#eaf0f3;--green:#13745b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);line-height:1.4}button,input{font:inherit}main{max-width:700px;margin:auto;padding:20px 14px 45px}.mast{background:linear-gradient(125deg,#0f293a,#243f50);color:white;border-radius:22px;padding:25px 22px;margin-bottom:16px;box-shadow:0 10px 25px #0e273316}.eyebrow{font-size:11px;font-weight:800;letter-spacing:.18em;color:#e7c58b}.mast h1{font-size:26px;line-height:1.15;margin:12px 0 8px;letter-spacing:-.04em}.mast p{color:#d7e0e5;margin:0;font-size:13px}.card{background:white;border-radius:20px;padding:21px;margin:12px 0;box-shadow:0 2px 15px #1d324009;border:1px solid #e8edef}.topline{display:flex;align-items:center;justify-content:space-between;gap:10px}.section-title{font-size:15px;font-weight:800;margin:0 0 15px}.tag{font-size:11px;background:#eef2f4;color:#425b6b;padding:5px 10px;border-radius:30px;font-weight:700}label{display:block;font-size:12px;font-weight:700;color:#435a69;margin-bottom:8px}.input-wrap{display:flex;align-items:center;border:1.5px solid #dbe3e7;border-radius:12px;overflow:hidden;background:#fff;transition:border .2s}.input-wrap:focus-within{border-color:var(--accent)}.prefix{padding-left:15px;color:#657785;font-weight:750}.num{border:0;outline:0;padding:14px 12px;width:100%;min-width:0;color:#142d3d;font-size:22px;font-weight:800;background:transparent}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.value{font-weight:800;font-variant-numeric:tabular-nums}.control{padding:14px 0;border-top:1px solid #edf0f2}.control:first-child{border-top:0}.control .row{margin-bottom:10px}input[type=range]{width:100%;accent-color:#b18b4e;cursor:pointer;display:block}small.help{display:block;color:#80909b;font-size:11px;margin-top:6px}.ticks{display:flex;justify-content:space-between;color:#80909b;font-size:11px}.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.result{background:#f2f6f7;padding:17px 13px;border-radius:13px;min-width:0}.result.primary{background:#112d3e;color:#fff;grid-column:span 2;padding:20px}.result .hint{font-size:12px;color:#647784;margin-bottom:6px}.result.primary .hint{color:#cddce2}.amount{font-size:22px;font-weight:850;letter-spacing:-.035em;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.primary .amount{font-size:35px;color:#fff}.result.primary .sub{font-size:11px;color:#b5cbd4;margin-top:5px}.result:not(.primary) .amount{font-size:20px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.btn{border:0;border-radius:11px;padding:13px 16px;font-size:13px;font-weight:800;cursor:pointer}.btn-dark{background:#19394c;color:#fff;flex:1}.btn-light{background:#eaf0f2;color:#1a3b4e}.details{border-top:1px solid #e6ebee;padding-top:14px;margin-top:15px;display:grid;gap:9px}.detail{display:flex;justify-content:space-between;gap:12px;font-size:13px}.detail span:first-child{color:#637684}.detail strong{text-align:right;font-variant-numeric:tabular-nums}.notice{font-size:11px;line-height:1.6;color:#72838e;margin:15px 3px}.footer{text-align:center;font-size:11px;color:#71838e;padding:15px}.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);border-radius:30px;background:#132e3f;color:#fff;padding:12px 18px;font-size:12px;opacity:0;pointer-events:none;transition:opacity .25s;white-space:nowrap;max-width:95vw}.toast.show{opacity:1}@media(min-width:600px){main{padding-top:32px}.mast h1{font-size:32px}.card{padding:25px}}@media(max-width:380px){.primary .amount{font-size:30px}.result:not(.primary) .amount{font-size:17px}}
+ .inline-number{width:77px;border:1px solid #dbe3e7;border-radius:9px;padding:8px 5px;text-align:center;font-weight:800;color:#142d3d;background:white} .js-note{border-radius:10px;padding:12px;background:#fff4da;color:#634d21;margin:15px 0;font-size:13px} </style>
+</head>
+<body><main>
+<header class="mast"><div class="eyebrow">HEYO · PROPERTY TOOLS</div><h1>Property Loan Calculator</h1><p>Fast, flexible instalment estimates for property viewings · Malaysia (MYR)</p></header>
+<div class="js-note" id="jsStatus">⚠️ Calculator not activated yet. If this message stays visible, the app used to preview this file is blocking JavaScript. Open this HTML file in Safari/Chrome or publish it via GitHub Pages.</div><noscript><p class="js-note">JavaScript is disabled in this viewer. Open in a full browser to calculate.</p></noscript><section class="card"><div class="topline"><h2 class="section-title">Property Price</h2><span class="tag">Editable SPA Price</span></div><label for="price">Sale & Purchase Agreement (SPA) Price</label><div class="input-wrap"><span class="prefix">RM</span><input class="num" id="price" type="number" inputmode="decimal" min="0" step="1000" value="1328000" aria-label="SPA Price in Ringgit" /></div><small class="help">Enter any property selling price.</small></section>
+<section class="card"><h2 class="section-title">Financing Settings</h2>
+<div class="control"><div class="row"><label for="margin">Loan Margin</label><span><input id="marginNumber" aria-label="Loan margin percentage" type="number" min="0" max="100" step="1" value="90" class="inline-number"> %</span></div><input id="margin" type="range" min="0" max="100" value="90" step="1"><div class="ticks"><span>0%</span><span>50%</span><span>100%</span></div></div>
+<div class="control"><div class="row"><label for="rate">Annual Interest / Profit Rate</label><span><input id="rateNumber" aria-label="Annual interest rate percentage" type="number" inputmode="decimal" min="0" max="10" step="0.05" value="4.2" class="inline-number"> %</span></div><input id="rate" type="range" min="0" max="10" value="4.2" step="0.05"><div class="ticks"><span>0%</span><span>5%</span><span>10%</span></div></div>
+<div class="control"><div class="row"><label for="years">Loan Tenure</label><span><input id="yearsNumber" aria-label="Loan tenure in years" type="number" min="1" max="35" step="1" value="35" class="inline-number"> years</span></div><input id="years" type="range" min="1" max="35" value="35" step="1"><div class="ticks"><span>1 year</span><span>20 years</span><span>35 years</span></div></div></section>
+<section class="card"><div class="topline"><h2 class="section-title">Loan Estimate</h2><span class="tag">Live calculation</span></div>
+<div class="results"><div class="result primary"><div class="hint">Estimated Monthly Instalment</div><div class="amount" id="monthly">RM —</div><div class="sub">Based on a standard reducing-balance amortisation formula</div></div>
+<div class="result"><div class="hint">Down Payment</div><div class="amount" id="down">RM 0</div></div><div class="result"><div class="hint">Loan Amount</div><div class="amount" id="loan">RM 0</div></div></div>
+<div class="details"><div class="detail"><span>Total Interest (estimate)</span><strong id="interest">RM 0</strong></div><div class="detail"><span>Total Loan Repayment</span><strong id="repay">RM 0</strong></div></div>
+<div class="actions"><button class="btn btn-dark" id="calculate" type="button">Calculate Now</button></div><div class="actions"><button class="btn btn-dark" id="copy" type="button">Copy Customer Summary</button><button class="btn btn-light" id="reset" type="button">Reset</button></div></section>
+<p class="notice"><strong>Important:</strong> For illustration only, not a bank quotation or financing approval. A 100% loan margin is a scenario setting, not a claim that 100% financing is available. Eligibility, loan margin, rates, tenure, DSR and actual payments depend on the bank and applicant. Excludes legal fees, stamp duties, valuation, MRTA/MLTA, maintenance, taxes and renovation costs. For floating-rate loans, repayments can change over time.</p>
+<div class="footer">HEYO · Property Viewing Calculator · v3 · Calculation verified · Open in Safari/Chrome (not file preview)</div></main><div class="toast" id="toast" role="status"></div>
+<script>
+(function () {
+  'use strict';
+  function get(id) { return document.getElementById(id); }
+  var fields = ['price','margin','rate','years'];
+  var defaults = {price: 1328000, margin: 90, rate: 4.2, years: 35};
+  var last = null;
+  function num(v, fallback) { var n = parseFloat(v); return isFinite(n) ? n : fallback; }
+  function clamp(n, lo, hi) { return Math.min(hi, Math.max(lo, n)); }
+  function fmt(n, cents) { return 'RM ' + n.toLocaleString('en-MY', {minimumFractionDigits: cents ? 2 : 0, maximumFractionDigits: cents ? 2 : 0}); }
+  function calculate() {
+    var price = Math.max(0, num(get('price').value, 0));
+    var margin = clamp(num(get('margin').value, 90), 0, 100);
+    var annual = clamp(num(get('rate').value, 4.2), 0, 10);
+    var years = clamp(num(get('years').value, 35), 1, 35);
+    var loan = price * margin / 100;
+    var down = price - loan;
+    var months = years * 12;
+    var monthlyRate = annual / 1200;
+    var monthly = monthlyRate === 0 ? loan / months : loan * monthlyRate / (1 - Math.pow(1 + monthlyRate, -months));
+    if (!isFinite(monthly)) monthly = 0;
+    var repay = monthly * months;
+    last = {price:price,margin:margin,annual:annual,years:years,loan:loan,down:down,monthly:monthly,repay:repay,interest:Math.max(0, repay-loan)};
+    get('marginNumber').value = margin;
+    get('rateNumber').value = annual.toFixed(2);
+    get('yearsNumber').value = years;
+    get('monthly').textContent = fmt(monthly, false);
+    get('down').textContent = fmt(down, false);
+    get('loan').textContent = fmt(loan, false);
+    get('repay').textContent = fmt(repay, false);
+    get('interest').textContent = fmt(last.interest, false);
+    return last;
+  }
+  function toast(msg) { var el=get('toast'); el.textContent=msg; el.className='toast show'; setTimeout(function(){el.className='toast';},2100); }
+  function connect(id, eventName, fn) { get(id).addEventListener(eventName, fn); }
+  fields.forEach(function(id){connect(id,'input',calculate);connect(id,'change',calculate);});
+  [['margin','marginNumber',0,100],['rate','rateNumber',0,10],['years','yearsNumber',1,35]].forEach(function(v){
+    connect(v[1],'input',function(){if(get(v[1]).value==='')return;get(v[0]).value=clamp(num(get(v[1]).value,v[2]),v[2],v[3]);calculate();});
+    connect(v[1],'change',function(){if(get(v[1]).value==='')get(v[1]).value=get(v[0]).value;calculate();});
+  });
+  connect('calculate','click',function(){calculate();toast('Calculation updated');});
+  connect('reset','click',function(){Object.keys(defaults).forEach(function(id){get(id).value=defaults[id];});calculate();toast('Reset to defaults');});
+  connect('copy','click',function(){
+    var v=calculate();
+    var message='🏡 Property Loan Estimate\nSPA Price: '+fmt(v.price,true)+'\nLoan Margin: '+v.margin+'%\nLoan Amount: '+fmt(v.loan,true)+'\nDown Payment: '+fmt(v.down,true)+'\nInterest / Profit Rate: '+v.annual.toFixed(2)+'% p.a.\nTenure: '+v.years+' years\nEstimated Monthly Instalment: '+fmt(v.monthly,true)+'\n\nIllustration only, subject to bank approval; excludes other purchase costs.';
+    function fallback(){var t=document.createElement('textarea');t.value=message;t.style.position='fixed';t.style.top='-1000px';document.body.appendChild(t);t.focus();t.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}document.body.removeChild(t);toast(ok?'Copied!':'Copy unavailable: select text manually');}
+    if(navigator.clipboard && navigator.clipboard.writeText){navigator.clipboard.writeText(message).then(function(){toast('Copied!');},fallback);}else fallback();
+  });
+  calculate();get('jsStatus').style.display='none';
+})();
+</script>
+</body></html>
